@@ -1,66 +1,87 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SupplierManagement
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Application web de gestion des fournisseurs, de leurs informations et des contrats associés. Elle comprend un espace d'administration et un portail destiné aux fournisseurs.
 
-## About Laravel
+## Fonctionnalités
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Authentification et accès séparés selon le rôle (administrateur ou fournisseur).
+- Consultation et gestion des fournisseurs, de leurs catégories et qualifications.
+- Portail fournisseur pour renseigner les informations générales, financières et légales, les contacts, les références clients et les remarques.
+- Téléversement de documents justificatifs (PDF, JPG et JPEG).
+- Création de contrats au format PDF et envoi de notifications par e-mail.
+- Mise à jour planifiée des statuts des campagnes et des contrats.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Technologies
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.2 ou supérieur et Laravel 11.
+- React 18, Inertia.js et Vite.
+- SQLite par défaut (configurable avec une autre base prise en charge par Laravel).
 
-## Learning Laravel
+## Prérequis
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP 8.2+, Composer et Node.js avec npm.
+- Les extensions PHP requises par Laravel et SQLite si vous conservez la base de données par défaut.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Installation locale
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+À la racine du dépôt, exécutez :
 
-## Laravel Sponsors
+```bash
+composer install
+npm ci
+cp .env.example .env
+touch database/database.sqlite
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Configurez ensuite `.env` : vérifiez notamment `APP_URL`, `DB_CONNECTION=sqlite` et le chemin `DB_DATABASE` (par défaut, configurez-le sur le chemin absolu de `database/database.sqlite`). Pour utiliser MySQL ou un autre moteur, adaptez les paramètres `DB_*` conformément à la configuration Laravel.
 
-### Premium Partners
+Initialisez l'application et la base :
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```bash
+php artisan key:generate
+php artisan migrate
+```
 
-## Contributing
+Pour créer le compte administrateur local prévu par le seeder, vérifiez et remplacez d'abord l'adresse e-mail et le mot de passe définis dans `database/factories/UserFactory.php`, puis exécutez :
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan db:seed
+```
 
-## Code of Conduct
+Ne réutilisez pas les valeurs de développement ni le seeder tel quel en production. Configurez également un service de messagerie dans `.env` : avec la valeur d'exemple `MAIL_MAILER=log`, les e-mails sont écrits dans les journaux au lieu d'être envoyés.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Lancement en développement
 
-## Security Vulnerabilities
+Dans deux terminaux, depuis la racine du projet :
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan serve
+```
 
-## License
+```bash
+npm run dev
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+L'application est alors disponible à l'adresse indiquée par `php artisan serve` (par défaut `http://127.0.0.1:8000`).
+
+Pour générer les ressources front-end de production :
+
+```bash
+npm run build
+```
+
+## Tests
+
+```bash
+php artisan test
+```
+
+## Tâches planifiées
+
+Les commandes planifiées sont définies dans `routes/console.php`. Pour les exécuter en continu en environnement local :
+
+```bash
+php artisan schedule:work
+```
+
+En production, configurez le planificateur Laravel selon la [documentation officielle](https://laravel.com/docs/11.x/scheduling).
